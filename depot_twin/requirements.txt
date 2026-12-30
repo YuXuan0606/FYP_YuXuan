@@ -1,8 +1,0 @@
-simpy>=4.1
-ortools>=9.10
-redis>=5
-fakeredis>=2.26
-websockets>=13
-streamlit>=1.50
-pandas
-pillow
