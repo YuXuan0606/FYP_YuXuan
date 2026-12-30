@@ -1,0 +1,12 @@
+level,test,test data,result,pass
+Unit,ISO 6346: valid codes accepted,"TEMU3108252, CLHU3630200",both valid,True
+Unit,ISO 6346: wrong check digit rejected,"TEMU3108253, CLHU3630201",both invalid,True
+Unit,ISO 6346: wrong format rejected,"TEMU310825 (10 chars), 1234ABC5678",all invalid,True
+Unit,Size code -> lane type,"22G1, 45G1, 45R1, L5G1, (none)",20 40 40 40 ANY,True
+Unit,Lane accepts only matching sizes,20 ft lane vs 40 ft truck; mixed lane,correct,True
+Unit,Plan checker catches invalid plans,valid / 40 ft in 20 ft lane / 2 trucks 1 slot,"valid plan 0 errors, wrong lane 1, same slot 2",True
+Unit,MILP: valid plan for 8 mixed trucks,"3x 20 ft, 3x 40 ft, 2x size not read","8 of 8 planned, 0 errors, optimal, 152 ms",True
+Unit,MILP: critical cargo goes first,"1 free 20 ft lane, normal + critical truck",first in lane: critical,True
+Integration,Twin -> Redis: bookings loaded,376 bookings (day 0),376/376 bookings in Redis,True
+Integration,OCR result -> Stage 1 gate decision,"no code, unreadable, bad digit, no booking, ok, duplicate",6/6 cases handled correctly,True
+System,"Full simulated day, proposed system","376 trucks, real OCR results","376/376 trucks done, 0 conflicts, 603 solves",True
